@@ -1,0 +1,110 @@
+/* The article keeps the site's serif headings and blue navigation. */
+:root{
+  --paper:#fff;--fg:#15191e;--txt:#262c31;--sub:#596572;--rule:#dfe5e9;
+  --link:#145f97;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+html{scroll-padding-top:1.5rem}
+body{font:19px/1.62 Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
+main{max-width:672px;width:calc(100% - 48px);padding-bottom:52px}
+.mast,footer{display:flex;align-items:baseline;gap:.85rem;color:var(--sub);font:15px/1.4 var(--sans)}
+.mast{padding:36px 0 17px;border-bottom:1px solid var(--rule)}
+.mast small{margin-left:auto;font-size:14px}
+.mast span{color:#a0a8b1}
+.mast a:first-child{font-weight:550;color:var(--fg)}
+.mast a,footer a{text-decoration:none}
+.mast a:hover,footer a:hover{text-decoration:underline}
+a{color:var(--link);text-decoration-color:#a7c4d8;text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{color:#073e68;text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--link);outline-offset:4px}
+h1,h2,h3{text-wrap:balance}
+h1{font:normal clamp(2.5rem,5.2vw,3.45rem)/1.12 Georgia,serif;letter-spacing:-.044em;margin:48px 0 29px}
+h1+p{font:inherit;color:inherit}
+h2{font-size:1.74em;line-height:1.2;letter-spacing:-.026em;margin:1.65em 0 .66em}
+h2 .katex{font-size:.92em}
+p{margin-bottom:1.05em;text-wrap:pretty}
+article strong{color:var(--fg)}
+p .figref{text-decoration:none;color:inherit;border-bottom:1px solid #c8d4de;white-space:nowrap}
+p .figref:hover{color:var(--link);border-color:currentColor}
+.foot,.back{font-family:var(--sans);font-size:.8em;line-height:1;text-decoration:none;font-weight:600}
+.foot{vertical-align:super;padding-inline:2px}
+.back{font-size:1.05em;padding-right:4px}
+.katex-display{margin:1.2em 0 1.35em;padding:.22em 0;line-height:1.3}
+.katex-display>.katex{font-size:1.13em}
+.katex{font-size:1.015em}
+:is(p,h2,th,td)>.katex{display:inline-block;white-space:nowrap}
+p:has(>.katex-display){margin-block:0}
+.outline{display:none}
+@media(min-width:1200px){
+ .outline{display:flex;flex-direction:column;position:fixed;width:178px;right:calc(50% + 416px);top:142px;line-height:1.3;font:14px/1.42 var(--sans);gap:3px}
+ .outline div{font-weight:600;margin:0 0 7px 12px;color:#363f46}
+ .outline a{padding:5px 0 5px 12px;border-left:2px solid transparent;text-decoration:none;color:#5d6973}
+ .outline a:hover,.outline a[aria-current]{color:var(--link)}
+ .outline a[aria-current]{border-color:var(--link);font-weight:550}
+}
+figure{background:transparent;border-radius:0;border:0;border-block:1px solid var(--rule);padding:21px 0;margin:2rem -28px 2.2rem;color:var(--txt)}
+figcaption{gap:11px;font-size:16px;line-height:1.4}
+figcaption .idx{font-size:13px;font-weight:500;letter-spacing:.01em;min-width:42px;color:var(--link);text-decoration:none}
+figcaption .idx:hover{text-decoration:underline}
+figcaption strong{font-weight:600}
+figure .sub{margin:4px 0 17px 53px;color:var(--sub);line-height:1.45}
+figure .visual text{font-size:12px}
+figure .readout:not(:empty){border:0;padding:0;margin-top:14px}
+figure input{margin-top:5px}
+figure .controls{align-items:flex-start}
+figure button{min-height:34px}
+figure button:not([aria-pressed=true]):hover{background:#f4f7fa}
+figure .heat{line-height:1.4}
+figure .heat>span{align-content:center}
+#scale .scale-actions button{font-size:13px;min-height:32px;padding:4px 12px}
+#scale .scale-actions{margin-top:12px}
+#outer .controls{justify-content:space-between;gap:10px}
+#outer .options{gap:4px}
+#adv{min-width:125px}
+#rewards .controls{justify-content:center}
+#rewards .controls>span{color:var(--sub)}
+#amplification .controls{border:0}
+table{margin:1.4em 0 1.8em;font-size:15px;line-height:1.48}
+th{border-top:1px solid #94a4b1;color:#2c373f;vertical-align:bottom;font-size:14px;font-weight:550}
+th,td{padding:10px 8px}
+tbody tr:last-child td{border-bottom-color:#94a4b1}
+.notes{color:#39444c;font-size:17px}
+.notes h2{font-size:1.85rem}
+.notes h3{font-size:17px;letter-spacing:-.01em;margin:2.3em 0 .65em}
+.notes h3:target,#gradient-note:target{color:var(--link)}
+.notes h3:first-of-type{margin-top:1.55em}
+.notes hr{margin-block:1.7em}
+footer{border-top:1px solid var(--rule);justify-content:space-between;padding-top:18px;margin-top:48px}
+@media(max-width:770px){
+ figure{margin-inline:0}
+ main{width:calc(100% - 40px)}
+ .mast{padding-top:22px;font-size:14px;gap:10px}
+ h1{margin-top:32px}
+}
+@media(max-width:560px){
+ body{font-size:18px;line-height:1.56}
+ h1{font-size:clamp(1.79rem,8.7vw,2.65rem);margin-bottom:22px}
+ h2{font-size:1.56em}
+ .notes{font-size:16px}
+ .notes h2{font-size:1.6rem}
+ .notes h3{font-size:16px}
+ figure{margin-block:1.65rem;padding:17px 0}
+ figcaption{font-size:15px;gap:7px}
+ figcaption .idx{font-size:12px;min-width:37px}
+ figure .sub{margin:6px 0 14px;font-size:12px}
+ figure .visual text{font-size:11px}
+ figure .controls{gap:12px}
+ #outer button{padding:5px 7px}
+ figure .heat{font-size:12px}
+ .katex-display>.katex{font-size:1em}
+ .katex-display{margin-block:1em}
+ td,th{font-size:12px;padding:8px 3px}
+ .notes th{font-size:11.5px}
+ #rewards .controls{gap:6px}
+ #rewards .controls>span{width:100%;text-align:center}
+}
+@media(max-width:460px){
+ #outer .heat{grid-template-columns:1fr .8fr repeat(3,1.05fr);font-size:clamp(10px,3.1vw,12px);gap:2px}
+}
+@media(pointer:coarse){figure button,#scale .scale-actions button{min-height:42px}figure input{height:30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{font-size:12pt}.mast,.outline,footer,button,.scale-actions,.controls{display:none!important}figure{margin-inline:0}.notes{font-size:11pt}}
