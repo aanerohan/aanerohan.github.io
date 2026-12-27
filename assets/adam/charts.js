@@ -90,7 +90,6 @@ for (let k of ['hist','split']){
   })
   finish(s+line(x(-8),y(0),x(-8),y(top),ink,1.4,'4 3')+tx(x(-8)-4,y(top)+11,'ε','end',ink))
   if(k==='hist')field(k,'visual').querySelector('svg').setAttribute('aria-label','At RL step 100, '+percent(D.belowEps,1)+' of parameters have RMS gradients below epsilon.')
-  else info(k,'Of the coordinates in the vocabulary matrix, <strong>83.0%</strong> lie below the dashed line.')
  }
 }
 if($('sampled')){
@@ -134,7 +133,6 @@ draw.outer=()=>{
  field('outer','visual').innerHTML=s+'</div>'
  $('adv').textContent='Advantage '+(adv>0?'+1':'−1')
  $('outer').querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===chosen)))
- info('outer','For '+tokens[chosen]+', the magnitude of the coefficient is <strong>'+(1-weights[chosen]).toFixed(3)+'</strong>. The other three magnitudes add up to the same value.')
 }
 }
 if($('amplification')){
